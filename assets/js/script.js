@@ -39,7 +39,7 @@ for (let i = 0; i < testimonialsItem.length; i++) {
 if (modalCloseBtn) modalCloseBtn.addEventListener("click", testimonialsModalFunc);
 if (overlay) overlay.addEventListener("click", testimonialsModalFunc);
 
-// custom select / filter (only if portfolio filter exists)
+// custom select / filter (only when portfolio filter exists)
 const select = document.querySelector("[data-select]");
 const selectItems = document.querySelectorAll("[data-select-item]");
 const selectValue = document.querySelector("[data-selecct-value]");
@@ -82,21 +82,55 @@ for (let i = 0; i < filterBtn.length; i++) {
   });
 }
 
-// contact form
+// contact form – sends to charvi.workmail@gmail.com via Formspree
 const form = document.querySelector("[data-form]");
 const formInputs = document.querySelectorAll("[data-form-input]");
 const formBtn = document.querySelector("[data-form-btn]");
+const formStatus = document.querySelector("[data-form-status]");
 
 if (form && formBtn) {
+
+  // enable/disable send button based on validation
   for (let i = 0; i < formInputs.length; i++) {
     formInputs[i].addEventListener("input", function () {
-      if (form.checkValidity()) {
-        formBtn.removeAttribute("disabled");
-      } else {
-        formBtn.setAttribute("disabled", "");
-      }
+      formBtn.disabled = !form.checkValidity();
     });
   }
+
+  // async submit via Formspree – no page redirect
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    formBtn.disabled = true;
+    formBtn.querySelector("span").textContent = "Sending…";
+
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" }
+      });
+
+      if (res.ok) {
+        form.reset();
+        formBtn.querySelector("span").textContent = "Send Message";
+        if (formStatus) {
+          formStatus.textContent = "✅ Message sent! I'll get back to you soon.";
+          formStatus.style.color = "hsl(183, 44%, 45%)";
+          formStatus.style.display = "block";
+        }
+      } else {
+        throw new Error();
+      }
+    } catch {
+      formBtn.disabled = false;
+      formBtn.querySelector("span").textContent = "Send Message";
+      if (formStatus) {
+        formStatus.textContent = "❌ Something went wrong. Please try again.";
+        formStatus.style.color = "hsl(0, 60%, 50%)";
+        formStatus.style.display = "block";
+      }
+    }
+  });
 }
 
 // page navigation
@@ -123,3 +157,18 @@ for (let i = 0; i < navigationLinks.length; i++) {
     }
   });
 }
+
+// resume modal
+const resumeModalBtn = document.querySelector("[data-resume-modal-btn]");
+const resumeModalContainer = document.querySelector("[data-resume-modal-container]");
+const resumeModalCloseBtn = document.querySelector("[data-resume-modal-close-btn]");
+const resumeOverlay = document.querySelector("[data-resume-overlay]");
+
+const toggleResumeModal = function () {
+  if (resumeModalContainer) resumeModalContainer.classList.toggle("active");
+  if (resumeOverlay) resumeOverlay.classList.toggle("active");
+}
+
+if (resumeModalBtn) resumeModalBtn.addEventListener("click", toggleResumeModal);
+if (resumeModalCloseBtn) resumeModalCloseBtn.addEventListener("click", toggleResumeModal);
+if (resumeOverlay) resumeOverlay.addEventListener("click", toggleResumeModal);

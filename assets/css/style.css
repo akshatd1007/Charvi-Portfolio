@@ -481,6 +481,41 @@ main {
   font-style: normal;
 }
 
+.sidebar-resume-wrapper {
+  margin-top: 30px;
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.sidebar-resume-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: hsl(0, 0%, 95%);
+  color: hsl(0, 0%, 8%);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-600);
+  letter-spacing: 0.5px;
+  padding: 12px 24px;
+  border-radius: 30px; /* matches screenshot */
+  border: none;
+  box-shadow: 0 4px 16px hsla(0, 0%, 0%, 0.2);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.sidebar-resume-btn ion-icon {
+  font-size: 18px;
+}
+
+.sidebar-resume-btn:hover {
+  transform: translateY(-3px);
+  background: hsl(0, 0%, 100%);
+  box-shadow: 0 6px 22px hsla(0, 0%, 0%, 0.3);
+}
+
 .social-list {
   display: flex;
   justify-content: flex-start;
@@ -1399,8 +1434,206 @@ textarea.form-input::-webkit-resizer {
   background: var(--bg-gradient-jet);
 }
 
+/* --- Calendly CTA Card --- */
 
+.calendly-cta-card {
+  background: hsl(0, 0%, 10%);
+  border: 1px solid hsl(0, 0%, 22%);
+  border-radius: 20px;
+  padding: 28px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-shadow: 0 8px 32px hsla(0, 0%, 0%, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
+.calendly-cta-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px hsla(0, 0%, 0%, 0.65);
+}
+
+.calendly-cta-inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.calendly-icon-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  background: hsl(0, 0%, 20%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #fff;
+}
+
+.calendly-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 18px;
+  border: 2px solid hsl(0, 0%, 55%);
+  opacity: 0;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.6;
+  }
+
+  70% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.calendly-tagline {
+  color: hsl(0, 0%, 90%);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-600);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+
+.calendly-desc {
+  color: hsl(0, 0%, 60%);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.5;
+}
+
+.calendly-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: hsl(0, 0%, 95%);
+  color: hsl(0, 0%, 8%);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-600);
+  padding: 14px 22px;
+  border-radius: 14px;
+  text-decoration: none;
+  letter-spacing: 0.4px;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 16px hsla(0, 0%, 0%, 0.35);
+}
+
+.calendly-btn ion-icon {
+  font-size: 18px;
+  transition: transform 0.25s ease;
+}
+
+.calendly-btn:hover {
+  background: hsl(0, 0%, 100%);
+  transform: scale(1.02);
+  box-shadow: 0 6px 22px hsla(0, 0%, 0%, 0.5);
+}
+
+.calendly-btn:hover ion-icon {
+  transform: translateX(4px);
+}
+
+/* Modal specific styles */
+.resume-modal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 200;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.resume-modal-container::-webkit-scrollbar { display: none; }
+
+.resume-modal-container.active {
+  pointer-events: all;
+  visibility: visible;
+}
+
+.resume-modal-container .overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: hsl(0, 0%, 5%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+  transition: var(--transition-1);
+}
+
+.resume-modal-container.active .overlay {
+  opacity: 0.8;
+  visibility: visible;
+  pointer-events: all;
+}
+
+.resume-preview-modal {
+  background: var(--eerie-black-2);
+  position: relative;
+  padding: 30px;
+  margin: 30px;
+  border: 1px solid var(--jet);
+  border-radius: 14px;
+  box-shadow: var(--shadow-5);
+  transform: scale(1.2);
+  opacity: 0;
+  transition: var(--transition-1);
+  z-index: 2;
+  width: 100%;
+  max-width: 800px;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.resume-modal-container.active .resume-preview-modal {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.resume-preview-modal .modal-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--onyx);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--white-2);
+  font-size: 18px;
+  opacity: 0.7;
+}
+
+.resume-preview-modal .modal-close-btn:hover,
+.resume-preview-modal .modal-close-btn:focus { opacity: 1; }
+
+.resume-preview-modal .modal-close-btn ion-icon { --ionicon-stroke-width: 50px; }
 
 
 /*-----------------------------------*\
