@@ -558,16 +558,23 @@ main {
 
 .navbar-list {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
   align-items: center;
   padding: 0 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.navbar-list::-webkit-scrollbar {
+  display: none;
 }
 
 .navbar-link {
   color: var(--light-gray);
   font-size: var(--fs-8);
-  padding: 20px 7px;
+  padding: 20px 15px;
+  white-space: nowrap;
   transition: color var(--transition-1);
 }
 
@@ -631,6 +638,10 @@ main {
   box-shadow: var(--shadow-2);
   z-index: 1;
   transition: var(--transition-1);
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 15px;
 }
 
 .service-item:hover {
@@ -648,11 +659,13 @@ main {
 }
 
 .service-icon-box {
-  margin-bottom: 10px;
+  margin-bottom: 0;
+  margin-top: 5px;
+  flex-shrink: 0;
 }
 
 .service-icon-box img {
-  margin: auto;
+  margin: 0;
   transition: var(--transition-1);
   /* Filter to convert any icon to exact #8bd3d6 */
   filter: brightness(0) saturate(100%) invert(86%) sepia(21%) saturate(541%) hue-rotate(137deg) brightness(88%) contrast(92%);
@@ -663,7 +676,7 @@ main {
 }
 
 .service-content-box {
-  text-align: center;
+  text-align: left;
 }
 
 .service-item-title {
